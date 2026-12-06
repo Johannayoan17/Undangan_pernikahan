@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan johan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Poppins, sans-serif;
+  background: #faf5ed;
+  color: #554638;
+  overflow-x: hidden;
+  text-align: center;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 55px;
+  color: #b18a4b;
+  font-weight: normal;
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+}
+
+p { line-height: 1.9; }
+
+section {
+  padding: 75px 20px;
+}
+
+button {
+  background: #b18a4b;
+  color: white;
+  border: none;
+  padding: 13px 25px;
+  border-radius: 30px;
+  cursor: pointer;
+  margin-top: 15px;
+  font-family: inherit;
+}
+
+button:hover {
+  background: #84612e;
+}
+
+/* COVER VIDEO */
+
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  color: white;
+  overflow: hidden;
+  transition: 1s;
+}
+
+.cover video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0008;
+  z-index: -1;
+}
+
+.cover h1 {
+  color: white;
+  font-size: 70px;
+  animation: zoom 3s infinite alternate;
+}
+
+.cover-content {
+  padding: 20px;
+  animation: fadeIn 2s;
+}
+
+.cover.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ANIMASI */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  20% { opacity: .8; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.particle {
+  position: fixed;
+  bottom: -30px;
+  color: #d2a85e;
+  pointer-events: none;
+  z-index: 2;
+  animation: float linear infinite;
+}
+
+/* CARD */
+
+.card {
+  max-width: 550px;
+  margin: 25px auto;
+  padding: 30px 20px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px #0001;
+}
+
+.photo {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid #d9bd89;
+  margin: 20px;
+}
+
+.divider {
+  width: 100px;
+  height: 2px;
+  background: #b18a4b;
+  margin: 20px auto;
+}
+
+/* GALERI */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  max-width: 600px;
+  margin: auto;
+}
+
+.gallery img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 15px;
+}
+
+/* VIDEO */
+
+.video {
+  width: 100%;
+  max-width: 650px;
+  border-radius: 18px;
+}
+
+/* COUNTDOWN */
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.time {
+  background: #b18a4b;
+  color: white;
+  border-radius: 12px;
+  padding: 15px;
+  min-width: 70px;
+}
+
+.time strong {
+  display: block;
+  font-size: 25px;
+}
+
+/* SCROLL ANIMATION */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 1s;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MUSIK */
+
+#musicBtn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  z-index: 20;
+  font-size: 22px;
+  animation: spin 5s linear infinite;
+}
+
+footer {
+  background: #514333;
+  color: white;
+  padding: 45px 20px;
+}
+
+footer h1 { color: #e6c58b; }
+
+@media(max-width:480px) {
+  .cover h1 { font-size: 50px; }
+  h1 { font-size: 45px; }
+  .gallery img { height: 160px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIK -->
+<audio id="music" loop>
+  <source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" onclick="toggleMusic()">♫</button>
+
+<!-- COVER -->
+<div class="cover" id="cover">
+
+  <video autoplay muted loop playsinline>
+    <source src="video-cover.mp4" type="video/mp4">
+  </video>
+
+  <div class="cover-content">
+    <p>The Wedding Of</p>
+    <h1>Andi & Sinta</h1>
+    <p>Kepada Yth.</p>
+    <p>Bapak/Ibu/Saudara/i</p>
+    <br>
+    <button onclick="openInvitation()">
+      ✉ BUKA UNDANGAN
+    </button>
+  </div>
+</div>
+
+<!-- PARTIKEL -->
+<div id="particles"></div>
+
+<!-- PEMBUKA -->
+<section class="reveal">
+  <p>بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+  <h1>Assalamu'alaikum</h1>
+
+  <div class="divider"></div>
+
+  <p>
+    Dengan memohon rahmat dan ridho Allah SWT,
+    kami bermaksud menyelenggarakan pernikahan
+    putra-putri kami.
+  </p>
+</section>
+
+<!-- MEMPELAI -->
+<section class="reveal">
+  <h1>Mempelai</h1>
+
+  <div class="card">
+    <img src="pria.jpg" class="photo">
+    <h2>Andi Pratama</h2>
+    <p>Putra dari Bapak Ahmad & Ibu Siti</p>
+  </div>
+
+  <h1>&</h1>
+
+  <div class="card">
+    <img src="wanita.jpg" class="photo">
+    <h2>Sinta Maharani</h2>
+    <p>Putri dari Bapak Budi & Ibu Aminah</p>
+  </div>
+</section>
+
+<!-- VIDEO LOVE STORY -->
+<section class="reveal">
+  <h1>Our Love Story</h1>
+  <p>Kisah perjalanan cinta kami</p>
+  <br>
+
+  <video class="video" controls playsinline preload="metadata">
+    <source src="video-story.mp4" type="video/mp4">
+  </video>
+</section>
+
+<!-- ACARA -->
+<section class="reveal">
+  <h1>Wedding Day</h1>
+
+  <div class="card">
+    <h2>Akad Nikah</h2>
+    <div class="divider"></div>
+    <p>Minggu, 20 Desember 2026</p>
+    <p>09.00 WITA</p>
+
+    <br>
+
+    <h2>Resepsi Pernikahan</h2>
+    <div class="divider"></div>
+    <p>Minggu, 20 Desember 2026</p>
+    <p>11.00 WITA - Selesai</p>
+    <p>Gedung Serbaguna</p>
+    <p>Makassar, Sulawesi Selatan</p>
+
+    <a href="https://maps.google.com/?q=Makassar"
+       target="_blank">
+      <button>📍 Lihat Lokasi</button>
+    </a>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section class="reveal">
+  <h1>Countdown</h1>
+  <p>Menuju hari bahagia kami</p>
+  <br>
+
+  <div class="countdown">
+    <div class="time">
+      <strong id="days">0</strong>Hari
+    </div>
+
+    <div class="time">
+      <strong id="hours">0</strong>Jam
+    </div>
+
+    <div class="time">
+      <strong id="minutes">0</strong>Menit
+    </div>
+
+    <div class="time">
+      <strong id="seconds">0</strong>Detik
+    </div>
+  </div>
+</section>
+
+<!-- GALERI -->
+<section class="reveal">
+  <h1>Our Gallery</h1>
+
+  <div class="gallery">
+    <img src="foto1.jpg">
+    <img src="foto2.jpg">
+    <img src="foto3.jpg">
+    <img src="foto4.jpg">
+  </div>
+</section>
+
+<!-- RSVP -->
+<section class="reveal">
+  <h1>RSVP</h1>
+
+  <div class="card">
+    <p>Konfirmasi kehadiran Anda</p>
+    <br>
+
+    <input id="nama" placeholder="Masukkan nama"
+      style="width:100%;padding:13px;border:1px solid #ddd;border-radius:8px">
+
+    <br><br>
+
+    <select id="status"
+      style="width:100%;padding:13px;border:1px solid #ddd;border-radius:8px">
+      <option value="Hadir">Hadir</option>
+      <option value="Tidak Hadir">Tidak Hadir</option>
+    </select>
+
+    <button onclick="sendWhatsApp()">
+      Kirim WhatsApp
+    </button>
+  </div>
+</section>
+
+<!-- PENUTUP -->
+<footer>
+  <h1>Terima Kasih</h1>
+  <p>Merupakan kebahagiaan dan kehormatan</p>
+  <p>bagi kami apabila Bapak/Ibu berkenan hadir.</p>
+  <br>
+  <h2>Andi & Sinta</h2>
+</footer>
+
+<script>
+
+// BUKA UNDANGAN
+function openInvitation() {
+  document.getElementById("cover").classList.add("hide");
+
+  const music = document.getElementById("music");
+
+  music.play().then(() => {
+    document.getElementById("musicBtn").innerText = "♫";
+  }).catch(() => {
+    alert("Tekan tombol musik untuk memutar lagu.");
+  });
+}
+
+// PLAY PAUSE MUSIK
+function toggleMusic() {
+  const music = document.getElementById("music");
+
+  if (music.paused) {
+    music.play();
+  } else {
+    music.pause();
+  }
+}
+
+// ANIMASI SCROLL
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+    }
+  });
+});
+
+document.querySelectorAll(".reveal").forEach(el => {
+  observer.observe(el);
+});
+
+// PARTIKEL BUNGA
+const particles = document.getElementById("particles");
+
+for (let i = 0; i < 20; i++) {
+  let flower = document.createElement("div");
+
+  flower.className = "particle";
+  flower.innerHTML = "✿";
+  flower.style.left = Math.random() * 100 + "%";
+  flower.style.animationDuration = (5 + Math.random() * 8) + "s";
+  flower.style.animationDelay = Math.random() * 8 + "s";
+  flower.style.fontSize = (15 + Math.random() * 20) + "px";
+
+  particles.appendChild(flower);
+}
+
+// COUNTDOWN
+const weddingDate =
+new Date("2026-12-20T09:00:00+08:00").getTime();
+
+setInterval(() => {
+  const now = new Date().getTime();
+  const distance = weddingDate - now;
+
+  if (distance <= 0) {
+    ["days","hours","minutes","seconds"].forEach(id => {
+      document.getElementById(id).innerText = "0";
+    });
+    return;
+  }
+
+  document.getElementById("days").innerText =
+    Math.floor(distance / 86400000);
+
+  document.getElementById("hours").innerText =
+    Math.floor((distance / 3600000) % 24);
+
+  document.getElementById("minutes").innerText =
+    Math.floor((distance / 60000) % 60);
+
+  document.getElementById("seconds").innerText =
+    Math.floor((distance / 1000) % 60);
+
+}, 1000);
+
+// WHATSAPP RSVP
+function sendWhatsApp() {
+  const nama = document.getElementById("nama").value;
+  const status = document.getElementById("status").value;
+
+  if (!nama.trim()) {
+    alert("Masukkan nama terlebih dahulu!");
+    return;
+  }
+
+  const pesan =
+    "Assalamu'alaikum, saya " + nama +
+    ". Konfirmasi kehadiran: " + status;
+
+  // GANTI NOMOR INI DENGAN NOMOR WA ANDA
+  const nomor = "6281234567890";
+
+  window.open(
+    "https://wa.me/" + nomor +
+    "?text=" + encodeURIComponent(pesan),
+    "_blank"
+  );
+}
+
+</script>
+
+</body>
+</html>
